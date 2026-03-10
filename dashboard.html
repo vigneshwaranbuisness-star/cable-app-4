@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Cable TV Management System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dashboard-body">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <i data-lucide="monitor" class="logo-icon"></i>
+            </div>
+            <h1 class="sidebar-title">CABLE TV <br>MANAGEMENT <br>SYSTEM</h1>
+        </div>
+
+        <nav class="nav-container">
+            <!-- ADMIN SECTION -->
+            <div class="nav-section">
+                <p class="section-label">ADMIN</p>
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>DASHBOARD</span>
+                </a>
+                <a href="#" class="nav-item" data-view="change-password">
+                    <i data-lucide="lock"></i>
+                    <span>CHANGE PASSWORD</span>
+                </a>
+                <a href="#" class="nav-item" data-view="collect-payment">
+                    <i data-lucide="dollar-sign"></i>
+                    <span>COLLECT PAYMENT</span>
+                </a>
+            </div>
+
+            <!-- CUSTOMER SECTION -->
+            <div class="nav-section">
+                <p class="section-label">CUSTOMER</p>
+                <a href="#" class="nav-item" data-view="add-customer">
+                    <i data-lucide="user-plus"></i>
+                    <span>ADD CUSTOMER</span>
+                </a>
+                <a href="#" class="nav-item" data-view="remove-customer">
+                    <i data-lucide="user-minus"></i>
+                    <span>REMOVE CUSTOMER</span>
+                </a>
+                <a href="#" class="nav-item" data-view="customer-details">
+                    <i data-lucide="file-text"></i>
+                    <span>CUSTOMER DETAILS</span>
+                </a>
+                <a href="#" class="nav-item" data-view="edit-customer">
+                    <i data-lucide="edit-3"></i>
+                    <span>EDIT CUSTOMER</span>
+                </a>
+                <a href="#" class="nav-item" data-view="payment-details">
+                    <i data-lucide="credit-card"></i>
+                    <span>PAYMENT DETAILS</span>
+                </a>
+                <a href="#" class="nav-item" data-view="reminders">
+                    <i data-lucide="bell"></i>
+                    <span>REMINDERS</span>
+                </a>
+                <a href="#" class="nav-item" data-view="complaints">
+                    <i data-lucide="message-square"></i>
+                    <span>COMPLAINTS</span>
+                    <span class="badge">1</span>
+                </a>
+            </div>
+
+            <!-- REPORTS SECTION -->
+            <div class="nav-section">
+                <p class="section-label">REPORTS</p>
+                <a href="#" class="nav-item" data-view="tv-report">
+                    <i data-lucide="tv"></i>
+                    <span>TV CONNECTION</span>
+                </a>
+                <a href="#" class="nav-item" data-view="broadband-report">
+                    <i data-lucide="wifi"></i>
+                    <span>BROADBAND CONNECTION</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" id="logoutBtn">
+                <i data-lucide="log-out"></i>
+                <span>LOGOUT</span>
+            </button>
+            <div class="version-info">
+                <p>VERSION 1.000</p>
+                <p>&copy; COPYRIGHT 2023</p>
+                <p>ALL RIGHTS RESERVED</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h2 class="welcome-text">WELCOME !</h2>
+        </header>
+
+        <!-- Dashboard View (The Grid) -->
+        <section id="dashboardView" class="view">
+            <div class="stats-grid">
+                <!-- Row 1 -->
+                <div class="stat-card card-green">
+                    <i data-lucide="check-circle-2"></i>
+                    <p class="card-count">1,248</p>
+                    <p class="card-label">TOTAL CUSTOMERS</p>
+                </div>
+                <div class="stat-card card-red">
+                    <i data-lucide="x-circle"></i>
+                    <p class="card-count">42</p>
+                    <p class="card-label">INACTIVE CUSTOMERS</p>
+                </div>
+                <div class="stat-card card-blue">
+                    <i data-lucide="info"></i>
+                    <p class="card-count">15</p>
+                    <p class="card-label">SUSPENDED CUSTOMERS</p>
+                </div>
+                <div class="stat-card card-purple">
+                    <i data-lucide="refresh-cw"></i>
+                    <p class="card-count">85</p>
+                    <p class="card-label">CABLE RENEWALS</p>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="stat-card card-yellow">
+                    <i data-lucide="antenna"></i>
+                    <p class="card-count">612</p>
+                    <p class="card-label">BROADBAND CUSTOMERS</p>
+                </div>
+                <div class="stat-card card-pink">
+                    <i data-lucide="wifi-off"></i>
+                    <p class="card-count">12</p>
+                    <p class="card-label">BROADBAND INACTIVE</p>
+                </div>
+                <div class="stat-card card-orange">
+                    <i data-lucide="slash"></i>
+                    <p class="card-count">5</p>
+                    <p class="card-label">BROADBAND SUSPENDED</p>
+                </div>
+                <div class="stat-card card-teal">
+                    <i data-lucide="calendar"></i>
+                    <p class="card-count">34</p>
+                    <p class="card-label">BROADBAND RENEWALS</p>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="stat-card card-dark-purple">
+                    <i data-lucide="hourglass"></i>
+                    <p class="card-count">₹ 42,500</p>
+                    <p class="card-label">TV PENDING PAYMENTS</p>
+                </div>
+                <div class="stat-card card-light-blue">
+                    <i data-lucide="banknote"></i>
+                    <p class="card-count">₹ 1,28,000</p>
+                    <p class="card-label">TV RECEIVED PAYMENTS</p>
+                </div>
+                <div class="stat-card card-grey">
+                    <i data-lucide="file-warning"></i>
+                    <p class="card-count">₹ 12,300</p>
+                    <p class="card-label">BROADBAND PENDING</p>
+                </div>
+                <div class="stat-card card-brown">
+                    <i data-lucide="badge-dollar-sign"></i>
+                    <p class="card-count">₹ 98,400</p>
+                    <p class="card-label">BROADBAND RECEIVED</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Change Password View -->
+        <section id="changePasswordView" class="view hidden">
+            <header class="content-header">
+                <h2 class="welcome-text">CHANGE PASSWORD</h2>
+            </header>
+
+            <div class="form-card-container">
+                <div class="form-card">
+                    <form id="changePasswordForm" class="admin-form">
+                        <div class="form-row">
+                            <label for="adminUsername">USER NAME :</label>
+                            <input type="text" id="adminUsername" required autocomplete="username">
+                        </div>
+                        <div class="form-row">
+                            <label for="currentPassword">CURRENT PASSWORD :</label>
+                            <input type="password" id="currentPassword" required autocomplete="current-password">
+                        </div>
+                        <div class="form-row">
+                            <label for="newPassword">NEW PASSWORD :</label>
+                            <input type="password" id="newPassword" required autocomplete="new-password">
+                        </div>
+                        <div class="form-row">
+                            <label for="confirmPassword">CONFIRM PASSWORD :</label>
+                            <input type="password" id="confirmPassword" required autocomplete="new-password">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="action-btn btn-change">CHANGE</button>
+                            <button type="reset" class="action-btn btn-clear">CLEAR</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collect Payment View -->
+        <section id="collectPaymentView" class="view hidden">
+            <header class="content-header payment-header">
+                <h2 class="welcome-text">COLLECT PAYMENT</h2>
+                <div class="invoice-info">
+                    <span>INVOICE NO :</span>
+                    <span class="invoice-number">1026</span>
+                </div>
+            </header>
+
+            <div class="payment-grid">
+                <!-- Search Section -->
+                <div class="search-bar-container">
+                    <div class="search-group">
+                        <label>CRF NUMBER :</label>
+                        <input type="text" id="crfSearchInput" placeholder="Enter CRF Number">
+                        <button type="button" class="search-btn" id="customerSearchBtn">
+                            <i data-lucide="search"></i>
+                            SEARCH
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Left Column: Customer Details -->
+                <div class="payment-card details-card">
+                    <div class="card-header">CUSTOMER DETAILS</div>
+                    <div class="card-body">
+                        <div class="detail-row"><label>NAME :</label><input type="text" readonly id="detName"></div>
+                        <div class="detail-row"><label>HOUSE NAME :</label><input type="text" readonly id="detHouse">
+                        </div>
+                        <div class="detail-row"><label>AREA :</label><input type="text" readonly id="detArea"></div>
+                        <div class="detail-row"><label>DISTRICT :</label><input type="text" readonly id="detDistrict">
+                        </div>
+                        <div class="detail-row"><label>STATE :</label><input type="text" readonly id="detState"></div>
+                        <div class="detail-row"><label>MOBILE :</label><input type="text" readonly id="detMobile"></div>
+                        <div class="detail-row"><label>EMAIL ID :</label><input type="text" readonly id="detEmail">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Payment Method -->
+                <div class="payment-card method-card">
+                    <div class="card-header">PAYMENT METHOD</div>
+                    <div class="card-body">
+                        <div class="method-toggle">
+                            <label>PAYING METHOD :</label>
+                            <label class="radio-container">
+                                <input type="radio" name="payMethod" value="qr" checked>
+                                <span class="checkmark"></span>
+                                QR CODE
+                            </label>
+                            <label class="radio-container">
+                                <input type="radio" name="payMethod" value="cash">
+                                <span class="checkmark"></span>
+                                CASH
+                            </label>
+                        </div>
+                        <div id="qrArea" class="qr-container">
+                            <!-- Placeholder QR Code -->
+                            <div class="qr-box">
+                                <i data-lucide="qr-code"></i>
+                            </div>
+                        </div>
+                        <div class="detail-row mt-2">
+                            <label>REFERENCE NO :</label>
+                            <input type="text" id="refNoInput">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Left: Enter Details -->
+                <div class="payment-card entry-card">
+                    <div class="card-header">PLEASE ENTER THE DETAILS</div>
+                    <div class="card-body">
+                        <div class="detail-row">
+                            <label>YEAR :</label>
+                            <select id="payYear">
+                                <option>2023</option>
+                                <option>2024</option>
+                            </select>
+                        </div>
+                        <div class="detail-row">
+                            <label>SERVICE :</label>
+                            <select id="payService">
+                                <option>CABLE TV</option>
+                                <option>BROADBAND</option>
+                            </select>
+                        </div>
+                        <div class="detail-row">
+                            <label>PENDING AMOUNT :</label>
+                            <input type="text" id="pendingAmount" readonly value="₹ 0.00">
+                        </div>
+                        <div class="detail-row">
+                            <label>MONTH :</label>
+                            <textarea id="payMonth" rows="3"></textarea>
+                        </div>
+                        <div class="detail-row">
+                            <label>PAYING AMOUNT :</label>
+                            <input type="text" id="payingAmount">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Right: Final Actions -->
+                <div class="payment-actions">
+                    <button type="button" class="finalize-btn" id="collectBtn">COLLECT PAYMENT</button>
+                    <button type="button" class="reset-btn" id="paymentResetBtn">RESET ALL</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Customer View -->
+        <section id="addCustomerView" class="view hidden">
+            <header class="content-header">
+                <h2 class="welcome-text">ADD CUSTOMER</h2>
+                <div class="crf-header mt-1">
+                    <label>CRF NUMBER :</label>
+                    <input type="text" id="newCrfNumber" placeholder="112">
+                </div>
+            </header>
+
+            <div class="add-customer-grid">
+                <!-- Left Column: Contact & Login & Documents -->
+                <div class="form-column">
+                    <!-- Contact Details -->
+                    <div class="form-card-mini">
+                        <div class="card-header-mini">Contact Details</div>
+                        <div class="card-body-mini">
+                            <div class="mini-row"><label>Name :</label><input type="text" id="custName"></div>
+                            <div class="mini-row"><label>DOB :</label><input type="date" id="custDob"></div>
+                            <div class="mini-row"><label>House Name :</label><input type="text" id="custHouse"></div>
+                            <div class="mini-row"><label>Area :</label><input type="text" id="custArea"></div>
+                            <div class="mini-row"><label>District :</label><input type="text" id="custDistrict"></div>
+                            <div class="mini-row">
+                                <label>State :</label>
+                                <select id="custState">
+                                    <option>Select State</option>
+                                    <option>Maharashtra</option>
+                                    <option>Kerala</option>
+                                </select>
+                            </div>
+                            <div class="mini-row">
+                                <label>Country :</label>
+                                <select id="custCountry">
+                                    <option>Select Country</option>
+                                    <option>India</option>
+                                </select>
+                            </div>
+                            <div class="mini-row"><label>Pincode :</label><input type="text" id="custPin"></div>
+                            <div class="mini-row"><label>Mobile Number :</label><input type="text" id="custMobile">
+                            </div>
+                            <div class="mini-row"><label>Email ID :</label><input type="text" id="custEmail"></div>
+                        </div>
+                    </div>
+
+                    <!-- Login Details -->
+                    <div class="form-card-mini mt-1">
+                        <div class="card-header-mini">Login Details</div>
+                        <div class="card-body-mini">
+                            <div class="mini-row"><label>Username :</label><input type="text" id="custLoginUser"></div>
+                            <div class="mini-row"><label>Password :</label><input type="password" id="custLoginPass">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Details -->
+                    <div class="form-card-mini mt-1">
+                        <div class="card-header-mini">Document Details</div>
+                        <div class="card-body-mini">
+                            <div class="mini-row">
+                                <label>ID Type :</label>
+                                <select id="custIdType">
+                                    <option>Select ID Type</option>
+                                    <option>Aadhar</option>
+                                    <option>PAN</option>
+                                </select>
+                            </div>
+                            <div class="mini-row"><label>ID Number :</label><input type="text" id="custIdNumber"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Connections -->
+                <div class="form-column">
+                    <!-- TV Connection Details -->
+                    <div class="form-card-mini">
+                        <div class="card-header-mini">TV Connection Details</div>
+                        <div class="card-body-mini">
+                            <div class="mini-row">
+                                <label>TV Connection :</label>
+                                <select id="tvConnType">
+                                    <option>Select Type</option>
+                                    <option>Standard</option>
+                                    <option>HD</option>
+                                </select>
+                            </div>
+                            <div class="mini-row">
+                                <label>Cable Plan :</label>
+                                <select id="tvConnPlan">
+                                    <option>Select Plan</option>
+                                    <option>Basic Pack</option>
+                                    <option>Premium Pack</option>
+                                </select>
+                            </div>
+                            <div class="mini-row"><label>Chip ID :</label><input type="text" id="tvChipId"></div>
+                            <div class="mini-row"><label>Registration Date :</label><input type="date" id="tvRegDate">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Broadband Details -->
+                    <div class="form-card-mini mt-1">
+                        <div class="card-header-mini">Broadband Details</div>
+                        <div class="card-body-mini">
+                            <div class="mini-row">
+                                <label>Broadband Connection :</label>
+                                <select id="bbConnType">
+                                    <option>Select Connection</option>
+                                    <option>Fibre</option>
+                                </select>
+                            </div>
+                            <div class="mini-row">
+                                <label>Broadband Plan :</label>
+                                <select id="bbConnPlan">
+                                    <option>Select Plan</option>
+                                    <option>50 Mbps</option>
+                                    <option>100 Mbps</option>
+                                </select>
+                            </div>
+                            <div class="mini-row"><label>Username :</label><input type="text" id="bbUser"></div>
+                            <div class="mini-row"><label>Password :</label><input type="password" id="bbPass"></div>
+                            <div class="mini-row"><label>Registration Date :</label><input type="date" id="bbRegDate">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="add-customer-actions mt-2">
+                        <button class="create-btn" id="createCustBtn">CREATE</button>
+                        <button class="reset-btn-alt" id="resetCustBtn">RESET</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Details (Table View) -->
+        <section id="customerListView" class="view hidden">
+            <header class="content-header">
+                <h2 class="welcome-text">CUSTOMER DETAILS</h2>
+                <div class="search-container-alt">
+                    <div class="search-field"><label>CRF NUMBER :</label><input type="text" id="libCrf"></div>
+                    <div class="search-field"><label>NAME :</label><input type="text" id="libName"></div>
+                    <div class="search-field"><label>MOBILE NUMBER :</label><input type="text" id="libMobile"></div>
+                    <div class="search-actions">
+                        <button class="search-btn-primary" id="libSearchBtn">SEARCH</button>
+                        <button class="search-btn-secondary" id="libResetBtn">RESET</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="table-container">
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>CRF</th>
+                            <th>CUSTOMER NAME</th>
+                            <th>HOUSE NAME</th>
+                            <th>AREA</th>
+                            <th>PIN CODE</th>
+                            <th>BROADBAND</th>
+                            <th>STATUS</th>
+                            <th>TV CONNECTION</th>
+                            <th>TV STATUS</th>
+                            <th>MOBILE</th>
+                            <th>EMAIL</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerTableBody">
+                        <!-- Table rows will be injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Edit Customer View -->
+        <section id="editCustomerView" class="view hidden">
+            <header class="content-header">
+                <h2 class="welcome-text">EDIT CUSTOMER DETAILS</h2>
+                <div class="edit-search-bar mt-1">
+                    <div class="search-group">
+                        <label>CRF NUMBER :</label>
+                        <input type="text" id="editCrfInput" placeholder="101">
+                        <button class="search-btn" id="editLookupBtn"><i data-lucide="search"></i> SEARCH</button>
+                    </div>
+                    <button class="toggle-edit-btn" id="enableEditBtn"><i data-lucide="edit-3"></i> EDIT
+                        DETAILS</button>
+                </div>
+            </header>
+
+            <div class="add-customer-grid">
+                <div class="form-column">
+                    <div class="form-card-mini">
+                        <div class="card-header-mini">Contact Details</div>
+                        <div class="card-body-mini">
+                            <div class="mini-row"><label>Name :</label><input type="text" id="editCustName"></div>
+                            <div class="mini-row"><label>DOB :</label><input type="date" id="editCustDob"></div>
+                            <div class="mini-row"><label>House Name :</label><input type="text" id="editCustHouse">
+                            </div>
+                            <div class="mini-row"><label>Area :</label><input type="text" id="editCustArea"></div>
+                            <div class="mini-row"><label>District :</label><input type="text" id="editCustDistrict">
+                            </div>
+                            <div class="mini-row"><label>State :</label><select id="editCustState">
+                                    <option>KERALA</option>
+                                </select></div>
+                            <div class="mini-row"><label>Country :</label><select id="editCustCountry">
+                                    <option>INDIA</option>
+                                </select></div>
+                            <div class="mini-row"><label>Pincode :</label><input type="text" id="editCustPin"></div>
+                            <div class="mini-row"><label>Mobile Number :</label><input type="text" id="editCustMobile">
+                            </div>
+                            <div class="mini-row"><label>Email ID :</label><input type="text" id="editCustEmail"></div>
+                        </div>
+                    </div>
+                    <div class="form-card-mini mt-1">
+                        <div class="card-header-mini">Login Details</div>
+                        <div class="card-body-mini">
+                            <div class="mini-row"><label>Username :</label><input type="text" id="editLoginUser"></div>
+                            <div class="mini-row"><label>Password :</label><input type="password" id="editLoginPass">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-column">
+                    <div class="form-card-mini">
+                        <div class="card-header-mini">Connection Details</div>
+                        <div class="card-body-mini">
+                            <div class="mini-row"><label>TV Connection :</label><select>
+                                    <option>YES</option>
+                                </select></div>
+                            <div class="mini-row"><label>Cable Plan :</label><select>
+                                    <option>CLASSIC PRIME</option>
+                                </select></div>
+                            <div class="mini-row"><label>Chip ID :</label><input type="text" id="editChipId"></div>
+                            <div class="mini-row"><label>Broadband Connection :</label><select>
+                                    <option>YES</option>
+                                </select></div>
+                            <div class="mini-row"><label>Broadband Plan :</label><select>
+                                    <option>FUP 50M 400G</option>
+                                </select></div>
+                            <div class="mini-row"><label>Username :</label><input type="text" id="editBbUser"></div>
+                            <div class="mini-row"><label>Password :</label><input type="password" id="editBbPass"></div>
+                        </div>
+                    </div>
+                    <div class="form-card-mini mt-1">
+                        <div class="card-header-mini">Document Details</div>
+                        <div class="card-body-mini">
+                            <div class="mini-row"><label>ID Type :</label><select>
+                                    <option>AADHAAR</option>
+                                </select></div>
+                            <div class="mini-row"><label>ID Number :</label><input type="text" id="editIdNumber"></div>
+                        </div>
+                    </div>
+                    <div class="add-customer-actions mt-2">
+                        <button class="create-btn" id="saveEditBtn">SAVE</button>
+                        <button class="reset-btn-alt" id="resetEditBtn">RESET</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Remove Customer View -->
+        <section id="removeCustomerView" class="view hidden">
+            <header class="content-header">
+                <h2 class="welcome-text">REMOVE CUSTOMER</h2>
+                <div class="crf-header mt-1">
+                    <div class="search-group">
+                        <label>CRF NUMBER :</label>
+                        <input type="text" id="removeCrfInput">
+                        <button class="search-btn" id="removeLookupBtn"><i data-lucide="search"></i> SEARCH</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="add-customer-grid">
+                <!-- Similar layout to Add/Edit but fields are readonly -->
+                <div class="form-column">
+                    <div class="form-card-mini">
+                        <div class="card-header-mini">Contact Details</div>
+                        <div class="card-body-mini">
+                            <!-- Readonly display of customer info -->
+                            <div class="mini-row"><label>Name :</label><input type="text" readonly id="remName"></div>
+                            <div class="mini-row"><label>DOB :</label><input type="text" readonly id="remDob"></div>
+                            <div class="mini-row"><label>House Name :</label><input type="text" readonly id="remHouse">
+                            </div>
+                            <div class="mini-row"><label>Area :</label><input type="text" readonly id="remArea"></div>
+                            <div class="mini-row"><label>Mobile :</label><input type="text" readonly id="remMobile">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-card-mini mt-1">
+                        <div class="card-header-mini">Document Details</div>
+                        <div class="card-body-mini">
+                            <div class="mini-row"><label>ID Type :</label><input type="text" readonly id="remIdType">
+                            </div>
+                            <div class="mini-row"><label>ID Number :</label><input type="text" readonly id="remIdNum">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-column">
+                    <div class="form-card-mini">
+                        <div class="card-header-mini">Status & Financials</div>
+                        <div class="card-body-mini">
+                            <div class="mini-row"><label>Pending Payment :</label><input type="text" readonly
+                                    id="remPending" class="text-error"></div>
+                            <div class="mini-row"><label>TV Status :</label><input type="text" readonly
+                                    id="remTvStatus"></div>
+                            <div class="mini-row"><label>BB Status :</label><input type="text" readonly
+                                    id="remBbStatus"></div>
+                        </div>
+                    </div>
+                    <div class="add-customer-actions mt-2">
+                        <button class="logout-btn-nav" style="width: 100%; border-radius: 8px;"
+                            id="confirmRemoveBtn">DELETE CUSTOMER</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TV Connection Report -->
+        <section id="tvReportView" class="view hidden">
+            <header class="content-header">
+                <h2 class="welcome-text">TV CONNECTION REPORT</h2>
+                <div class="report-filters mt-1">
+                    <div class="filter-group">
+                        <div class="filter-item"><label>YEAR :</label><select>
+                                <option>2023</option>
+                            </select></div>
+                        <div class="filter-item"><label>MONTH :</label><select>
+                                <option>MARCH</option>
+                            </select></div>
+                        <div class="filter-item"><label>SORT BY :</label><select>
+                                <option>PAID</option>
+                            </select></div>
+                        <div class="filter-item"><label>GENERATE AS :</label><select>
+                                <option>PDF</option>
+                            </select></div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="secondary-btn"><i data-lucide="refresh-cw"></i> FETCH</button>
+                        <button class="primary-btn"><i data-lucide="download"></i> GENERATE</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="table-container mt-2">
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>CRF</th>
+                            <th>CUSTOMER NAME</th>
+                            <th>HOUSE NAME</th>
+                            <th>MOBILE</th>
+                            <th>EMAIL</th>
+                            <th>STATUS</th>
+                            <th>YEAR</th>
+                            <th>MARCH</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tvReportTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Broadband Connection Report -->
+        <section id="bbReportView" class="view hidden">
+            <header class="content-header">
+                <h2 class="welcome-text">BROADBAND CONNECTION REPORT</h2>
+                <div class="report-filters mt-1">
+                    <div class="filter-group">
+                        <div class="filter-item"><label>YEAR :</label><select>
+                                <option>2023</option>
+                            </select></div>
+                        <div class="filter-item"><label>MONTH :</label><select>
+                                <option>MARCH</option>
+                            </select></div>
+                        <div class="filter-item"><label>SORT BY :</label><select>
+                                <option>PAID</option>
+                            </select></div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="secondary-btn"><i data-lucide="refresh-cw"></i> FETCH</button>
+                        <button class="primary-btn"><i data-lucide="download"></i> GENERATE</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="table-container mt-2">
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>CRF</th>
+                            <th>CUSTOMER NAME</th>
+                            <th>HOUSE NAME</th>
+                            <th>MOBILE</th>
+                            <th>EMAIL</th>
+                            <th>STATUS</th>
+                            <th id="bbMonthHeader">MARCH</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bbReportTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Payment Details View -->
+        <section id="paymentDetailsView" class="view hidden">
+            <header class="content-header">
+                <h2 class="welcome-text">PAYMENT TRANSACTION HISTORY</h2>
+                <div class="search-container-alt mt-1">
+                    <div class="search-box">
+                        <label>INVOICE NO :</label>
+                        <input type="text" id="payHistInv" placeholder="INV-1025">
+                    </div>
+                    <div class="search-box">
+                        <label>CRF NUMBER :</label>
+                        <input type="text" id="payHistCrf" placeholder="Enter CRF">
+                    </div>
+                    <div class="search-box">
+                        <label>DATE :</label>
+                        <input type="date" id="payHistDate">
+                    </div>
+                    <button class="search-btn" id="payHistSearchBtn">
+                        <i data-lucide="search"></i> SEARCH
+                    </button>
+                    <button class="reset-btn" id="payHistResetBtn">
+                        <i data-lucide="refresh-cw"></i> RESET
+                    </button>
+                </div>
+            </header>
+
+            <div class="table-container mt-2">
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>INVOICE NO</th>
+                            <th>CRF</th>
+                            <th>CUSTOMER NAME</th>
+                            <th>DATE</th>
+                            <th>SERVICE</th>
+                            <th>AMOUNT</th>
+                            <th>METHOD</th>
+                            <th>REF NO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+        <section id="otherView" class="view hidden">
+            <div class="placeholder-content">
+                <i data-lucide="construction" class="placeholder-icon"></i>
+                <h3>Under Construction</h3>
+                <p>We are currently building this module. Please check back soon!</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

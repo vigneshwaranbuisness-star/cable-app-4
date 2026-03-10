@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Cable TV Management System</title>
+    <meta name="description" content="Secure admin login for the Cable TV Management System. Manage your cable network effortlessly.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons (optional but helpful for buttons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Left Side: Illustration -->
+        <div class="illustration-section">
+            <img src="assets/admin_login_illustration_1773161636645.png" alt="Admin Illustration" class="illustration pulse-animation">
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="form-section">
+            <header class="header">
+                <h1 class="main-title">CABLE TV MANAGEMENT SYSTEM</h1>
+                <h2 class="sub-title">ADMIN LOGIN</h2>
+            </header>
+
+            <form id="adminLoginForm" class="login-form">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username or Email" required autocomplete="username">
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+                </div>
+
+                <div class="toggle-container">
+                    <label class="switch">
+                        <input type="checkbox" id="showPassword">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label">Show Password</span>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <span>LOGIN</span>
+                </button>
+            </form>
+
+            <div class="footer-links">
+                <a href="#" class="user-login-link">
+                    <i data-lucide="arrow-left-circle" class="link-icon"></i>
+                    USER LOGIN ?
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Decoration -->
+    <div class="bg-blur blur-1"></div>
+    <div class="bg-blur blur-2"></div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
